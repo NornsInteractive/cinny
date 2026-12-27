@@ -1,4 +1,9 @@
 # Cinny
+
+[简体中文](README.zh-CN.md) · English
+
+> This repository is a mirror/fork of [Cinny upstream](https://github.com/cinnyapp/cinny), a Matrix client (not a homeserver). The upstream URLs, badges, screenshots, credits and PGP public key below remain upstream references. No independent security audit or hosting is implied.
+
 <p>
     <a href="https://github.com/ajbura/cinny/releases">
         <img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/ajbura/cinny/total?logo=github&style=social"></a>
@@ -17,6 +22,21 @@ A Matrix client focusing primarily on simple, elegant and secure interface. The 
 - [Contributing](./CONTRIBUTING.md)
 
 <img align="center" src="https://raw.githubusercontent.com/cinnyapp/cinny-site/main/assets/preview2-light.png" height="380">
+
+## A first conversation and working local copy
+
+Matrix accounts live on a homeserver, not in this frontend. To try the UI, use a test account on a server you control or are authorized to use; select its homeserver (e.g. `matrix.example.com`, placeholder), sign in or register if that server permits it, join/create a test room and send a synthetic message to another participant. Check the server's registration, encryption and federation policies before joining real rooms. This client does not magically create a Matrix account, server or independent backup.
+
+```bash
+git clone -b dev https://github.com/NornsInteractive/cinny.git
+cd cinny
+npm ci
+npm start
+```
+
+Use Node.js 20 (upstream recommendation) and open Vite's printed local URL. `npm run build` produces `dist/`; serve those complete assets to host the frontend. `config.json` sets the default homeserver list and whether custom homeservers are permitted, featured rooms and hash routing. If a login fails, verify the homeserver rather than entering credentials on an untrusted server. If deep links return 404, configure SPA fallback or enable the checked-in hash-routing option. Hosting the client does not deploy a Matrix homeserver or import conversation data. Keep existing Matrix server data and credentials outside this repository.
+
+Source: [src/](src/), [config.json](config.json), [package.json](package.json), [CONTRIBUTING.md](CONTRIBUTING.md). [AGPL-3.0](LICENSE) terms apply; no new build/deploy was run for this guide.
 
 ## Getting started
 The web app is available at [app.cinny.in](https://app.cinny.in/) and gets updated on each new release. The `dev` branch is continuously deployed at [dev.cinny.in](https://dev.cinny.in) but keep in mind that it could have things broken.
